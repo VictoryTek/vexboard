@@ -10,8 +10,8 @@ pub struct SystemMetrics {
     pub memory_percent: f64,
     pub memory_used_kb: u64,
     pub memory_total_kb: u64,
-    pub net_rx_bytes: u64,
-    pub net_tx_bytes: u64,
+    pub net_rx_bytes_per_sec: Option<u64>,
+    pub net_tx_bytes_per_sec: Option<u64>,
     pub disk_free_kb: u64,
     pub disk_total_kb: u64,
 }
@@ -26,6 +26,10 @@ fn format_bytes(bytes: u64) -> String {
     } else {
         format!("{bytes} B")
     }
+}
+
+fn format_rate(bytes_per_sec: Option<u64>) -> String {
+    bytes_per_sec.map_or_else(|| "—".to_string(), |b| format!("{}/s", format_bytes(b)))
 }
 
 fn usage_color(pct: f64) -> &'static str {
@@ -112,34 +116,6 @@ pub fn MetricBar() -> impl IntoView {
 
             <div class="metric-sep"></div>
 
-            // Network in
-            <div class="metric-item">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
-                     stroke="var(--color-text-muted)" stroke-width="2.5"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="19" x2="12" y2="5"/>
-                    <polyline points="5 12 12 19 19 12"/>
-                </svg>
-                <span class="metric-label">"IN"</span>
-                <span class="metric-val">{move || format_bytes(metrics.get().net_rx_bytes)}</span>
-            </div>
-
-            <div class="metric-sep"></div>
-
-            // Network out
-            <div class="metric-item">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
-                     stroke="var(--color-text-muted)" stroke-width="2.5"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19"/>
-                    <polyline points="19 12 12 5 5 12"/>
-                </svg>
-                <span class="metric-label">"OUT"</span>
-                <span class="metric-val">{move || format_bytes(metrics.get().net_tx_bytes)}</span>
-            </div>
-
-            <div class="metric-sep"></div>
-
             // Disk free
             <div class="metric-item">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
@@ -161,6 +137,34 @@ pub fn MetricBar() -> impl IntoView {
                         }
                     }}
                 </span>
+            </div>
+
+            <div class="metric-sep"></div>
+
+            // Network in
+            <div class="metric-item">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                     stroke="var(--color-text-muted)" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"/>
+                    <polyline points="5 12 12 19 19 12"/>
+                </svg>
+                <span class="metric-label">"IN"</span>
+                <span class="metric-val">{move || format_rate(metrics.get().net_rx_bytes_per_sec)}</span>
+            </div>
+
+            <div class="metric-sep"></div>
+
+            // Network out
+            <div class="metric-item">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                     stroke="var(--color-text-muted)" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <polyline points="19 12 12 5 5 12"/>
+                </svg>
+                <span class="metric-label">"OUT"</span>
+                <span class="metric-val">{move || format_rate(metrics.get().net_tx_bytes_per_sec)}</span>
             </div>
             <div style="margin-left: auto;">
                 <UserMenu />
