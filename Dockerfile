@@ -1,5 +1,5 @@
 # ── Stage 0: Base with cargo-chef (cached until Rust version changes) ──────────
-FROM docker.io/library/rust:1.88-alpine AS chef
+FROM docker.io/library/rust:1.94-alpine AS chef
 RUN apk add --no-cache build-base cmake perl bash pkgconf openssl-dev curl
 RUN cargo install cargo-chef --locked
 WORKDIR /build

@@ -218,7 +218,10 @@ async fn unify_quick_link_groups(pool: &SqlitePool) -> anyhow::Result<()> {
         "INSERT INTO quick_links_new (id, title, url, icon, description, sort_order, group_id, created_at, updated_at) \
          SELECT id, title, url, icon, description, sort_order, {case_expr}, created_at, updated_at FROM quick_links;"
     );
-    sqlx::raw_sql(&copy_sql).execute(&mut *tx).await?;
+    // Safe: case_expr only interpolates integer ids read from the database.
+    sqlx::raw_sql(sqlx::AssertSqlSafe(copy_sql))
+        .execute(&mut *tx)
+        .await?;
 
     sqlx::raw_sql("DROP TABLE quick_links; ALTER TABLE quick_links_new RENAME TO quick_links;")
         .execute(&mut *tx)
