@@ -61,3 +61,17 @@ For Tier 2 and 3, and whenever a workflow skill runs, load the `land` skill befo
 The git guard hook is for accidents: add no rules or parsing to it for contrived bypasses.
 
 Merge policy: ask before merging, then merge when the `land` skill's merge rules hold. To make a human click merge instead, change this line to "Merge policy: stop at an open pull request."
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `VictoryTek/vexboard`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one root `GLOSSARY.md` + `docs/adr/` (created lazily). See `docs/agents/domain.md`.
