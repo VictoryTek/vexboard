@@ -1,5 +1,6 @@
 {
   "effortLevel": "medium",
+  "attribution": { "commit": "", "pr": "", "sessionUrl": false },
   "permissions": {
     "allow": [
       "Bash(git status:*)",
@@ -7,6 +8,22 @@
       "Bash(git diff:*)",
       "Bash(git branch:*)",
       "Bash(git show:*)",
+      "Bash(git fetch:*)",
+      "Bash(git pull:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git switch:*)",
+      "Bash(git worktree add:*)",
+      "Bash(git worktree list:*)",
+      "Bash(gh issue list:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh run watch:*)",
       "Bash(cargo fmt --all -- --check:*)",
       "Bash(cargo clippy --workspace -- -D warnings:*)",
       "Bash(cargo test -p vexboard-server:*)",
@@ -14,19 +31,49 @@
       "Bash(cargo audit --ignore RUSTSEC-2023-0071:*)",
       "Bash(powershell -File scripts/preflight.ps1:*)",
       "Bash(./scripts/preflight.sh:*)",
-      "Bash(bash scripts/preflight.sh:*)"
+      "Bash(bash scripts/preflight.sh:*)",
+      "WebSearch",
+      "mcp__context7"
     ],
     "deny": [
-      "Bash(git add:*)",
-      "Bash(git commit:*)",
-      "Bash(git push:*)",
-      "Bash(git stash:*)",
       "Bash(cargo build --workspace:*)",
       "Bash(cargo test --all-targets:*)",
       "Bash(docker build:*)",
       "Bash(trunk build:*)",
       "Bash(trunk serve:*)",
-      "Bash(rm -rf:*)"
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git branch -D:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh pr merge --admin:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-git.sh\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify.sh\"",
+            "timeout": 600
+          }
+        ]
+      }
     ]
   }
 }
