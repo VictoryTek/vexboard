@@ -41,12 +41,12 @@ Fast verify (also run by the Stop hook): `cargo clippy --workspace -- -D warning
 
 Never run these. Settings block them where possible.
 
-- `cargo build` (bare, no `--bin` flag) — reason: builds all workspace members; vexboard-frontend is WASM-only and cannot compile for the native target. Use instead: `cargo build --release --bin vexboard-server`
-- `cargo build --workspace` — reason: attempts native compilation of the WASM-only frontend crate. Use instead: `cargo build --release --bin vexboard-server`
+- `cargo build` (bare, no `--bin` flag) — reason: builds all workspace members; vexboard-frontend is WASM-only and cannot compile for the native target, causing hard build failure. Use instead: `cargo build --release --bin vexboard-server`
+- `cargo build --workspace` — reason: same as above; attempts native compilation of the WASM-only frontend crate. Use instead: `cargo build --release --bin vexboard-server`
 - `cargo build --release` (bare, no `--bin` flag) — reason: same workspace-wide native compilation failure. Use instead: `cargo build --release --bin vexboard-server`
 - `cargo test --all-targets` — reason: includes wasm-bindgen-dependent frontend code that cannot be compiled or linked for native test runners. Use instead: `cargo test -p vexboard-server`
-- `docker build` (ad-hoc) — reason: multi-stage build pulls large images and compiles two full release artifacts; excessive disk and time for routine validation. Use instead: `cargo build --release --bin vexboard-server`
-- `trunk build` or `trunk serve` (unless Trunk CLI and the `wasm32-unknown-unknown` target are confirmed installed) — reason: running without them fails with unhelpful errors. Use instead: check `command -v trunk` and `rustup target list --installed` first, or ask the user
+- `docker build` (ad-hoc) — reason: multi-stage build pulls large Alpine images and compiles two full release artifacts; excessive disk and time cost for routine validation; use the targeted backend build instead. Use instead: `cargo build --release --bin vexboard-server`
+- `trunk build` or `trunk serve` (unless Trunk CLI and the `wasm32-unknown-unknown` target are confirmed installed on the machine) — reason: Trunk and the WASM target are not part of a standard Rust install; running without them will fail silently or with unhelpful errors. Use instead: check `command -v trunk` and `rustup target list --installed` first, or ask the user
 
 ## How to work
 
